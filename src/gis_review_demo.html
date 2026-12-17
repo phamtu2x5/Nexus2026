@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS 2026 — Team UIA | GIS Road-Damage Review & Worklist Prototype</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #e2e8f0; display: flex; flex-direction: column; height: 100vh; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 18px; background: #1e293b; border-bottom: 1px solid #334155;
+    }
+    header h1 { font-size: 16px; margin: 0; color: #f8fafc; }
+    header .sub { font-size: 12px; color: #94a3b8; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .b-pothole { background: #7f1d1d; color: #fecaca; }
+    .b-longitudinal_crack { background: #7c2d12; color: #fed7aa; }
+    .b-transverse_crack { background: #4c1d95; color: #ddd6fe; }
+    .b-confirmed { background: #14532d; color: #bbf7d0; }
+    .b-pending { background: #1e3a8a; color: #bfdbfe; }
+    .b-flagged { background: #78350f; color: #fde68a; }
+    .b-rejected { background: #334155; color: #cbd5e1; text-decoration: line-through; }
+    .main { display: grid; grid-template-columns: 360px 1fr 310px; flex: 1; overflow: hidden; }
+    .panel { background: #111827; border-right: 1px solid #1f2937; display: flex; flex-direction: column; overflow: hidden; }
+    .panel-right { border-right: none; border-left: 1px solid #1f2937; padding: 14px; overflow-y: auto; }
+    .controls { padding: 12px; border-bottom: 1px solid #1f2937; display: flex; flex-direction: column; gap: 8px; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    select, button {
+      background: #1f2937; color: #f1f5f9; border: 1px solid #374151;
+      border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+    }
+    button.primary { background: #2563eb; border-color: #2563eb; font-weight: 600; }
+    button.success { background: #15803d; border-color: #15803d; font-weight: 600; }
+    button.danger { background: #b91c1c; border-color: #b91c1c; font-weight: 600; }
+    button:hover { filter: brightness(1.1); }
+    .list { flex: 1; overflow-y: auto; padding: 8px; }
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 8px;
+      padding: 10px; margin-bottom: 8px; cursor: pointer; transition: border-color 0.15s;
+    }
+    .card.active { border-color: #38bdf8; box-shadow: 0 0 0 1px #38bdf8; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .meta { font-size: 11px; color: #94a3b8; }
+    #map { width: 100%; height: 100%; }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .kpi { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px; }
+    .kpi .val { font-size: 18px; font-weight: 700; color: #f8fafc; }
+    .kpi .lbl { font-size: 11px; color: #94a3b8; }
+    .crop-box {
+      width: 100%; height: 150px; background: #0b1220; border: 1px solid #334155;
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      margin: 10px 0; position: relative; overflow: hidden;
+    }
+    .hint { font-size: 11px; color: #fbbf24; background: #451a03; padding: 6px 8px; border-radius: 6px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>NEXUS 2026 — Team UIA (NEXUS2026-B019) · GIS Road-Damage Review Prototype</h1>
+      <div class="sub">Flight Log: 008-20261102-033039.bin (Real AUTO Waypoint Pose Stream) · Merge Radius: 1.5 m (Fixed)</div>
+    </div>
+    <div class="row">
+      <span class="sub" id="timer">Review Time: 00:00</span>
+      <button class="primary" onclick="exportGeoJSON()">Export GeoJSON</button>
+      <button class="success" onclick="exportCSV()">Export CSV Worklist</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="panel">
+      <div class="controls">
+        <div class="row">
+          <select id="filterClass" onchange="render()" style="flex:1">
+            <option value="all">All Defect Classes</option>
+            <option value="pothole">Pothole (D40)</option>
+            <option value="longitudinal_crack">Longitudinal Crack (D00)</option>
+            <option value="transverse_crack">Transverse Crack (D10)</option>
+          </select>
+          <select id="filterStatus" onchange="render()" style="flex:1">
+            <option value="all">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="flagged">Flagged (Ambiguous)</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="meta" id="countLabel">Loading records...</div>
+      </div>
+      <div class="list" id="recordList"></div>
+    </div>
+
+    <div id="map"></div>
+
+    <div class="panel panel-right">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="val" id="kpiTotal">0</div><div class="lbl">Map Records</div></div>
+        <div class="kpi"><div class="val" id="kpiConfirmed">0</div><div class="lbl">Confirmed</div></div>
+        <div class="kpi"><div class="val" id="kpiFlagged">0</div><div class="lbl">Flagged</div></div>
+        <div class="kpi"><div class="val" id="kpiRejected">0</div><div class="lbl">Rejected</div></div>
+      </div>
+      <div id="detailPane">
+        <div class="meta">Select any defect marker on the map or list to inspect source-frame traceability, edit location, confirm, or reject.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FLIGHT_TRACK = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[105.7292343, 21.043796], [105.7292343, 21.0437958], [105.7292343, 21.0437954], [105.7292342, 21.0437951], [105.7292339, 21.0437953], [105.7292339, 21.0437954], [105.7292337, 21.0437953], [105.7292335, 21.0437953], [105.7292336, 21.0437955], [105.7292337, 21.0437959], [105.7292337, 21.0437967], [105.7292338, 21.0437988], [105.7292341, 21.0438036], [105.7292346, 21.0438115], [105.7292353, 21.0438219], [105.729236, 21.0438337], [105.7292366, 21.0438462], [105.7292371, 21.043859], [105.7292375, 21.0438721], [105.729238, 21.0438854], [105.7292385, 21.043899], [105.729239, 21.0439123], [105.7292396, 21.0439257], [105.7292402, 21.043939], [105.7292409, 21.0439522], [105.7292415, 21.0439655], [105.7292419, 21.0439789], [105.7292425, 21.0439925], [105.7292431, 21.0440061], [105.7292442, 21.0440185], [105.7292471, 21.044028], [105.7292527, 21.0440328], [105.7292611, 21.0440323], [105.7292712, 21.0440279], [105.7292823, 21.0440219], [105.7292939, 21.0440155], [105.7293061, 21.0440095], [105.7293189, 21.0440034], [105.7293319, 21.0439971], [105.7293445, 21.0439903], [105.7293569, 21.0439828], [105.7293696, 21.0439758], [105.7293822, 21.0439689], [105.7293947, 21.043962], [105.729407, 21.0439552], [105.7294192, 21.0439486], [105.7294309, 21.0439418], [105.7294428, 21.0439349], [105.7294535, 21.0439273], [105.7294619, 21.0439184], [105.7294668, 21.043908], [105.7294686, 21.0438963], [105.7294689, 21.0438836], [105.7294695, 21.0438705], [105.7294703, 21.0438573], [105.729471, 21.0438436], [105.7294716, 21.04383], [105.7294717, 21.0438165], [105.7294714, 21.043803], [105.7294707, 21.0437896], [105.7294705, 21.0437759], [105.7294705, 21.0437621], [105.7294705, 21.0437484], [105.7294704, 21.0437347], [105.7294704, 21.0437212], [105.7294702, 21.0437081], [105.729469, 21.0436958], [105.7294656, 21.0436847], [105.7294582, 21.0436751], [105.7294475, 21.0436673], [105.7294353, 21.0436605], [105.7294233, 21.0436539], [105.7294119, 21.0436468], [105.7294, 21.0436395], [105.7293876, 21.0436323], [105.7293753, 21.0436252], [105.7293628, 21.0436185], [105.7293501, 21.043612], [105.7293373, 21.0436057], [105.7293246, 21.0435993], [105.7293121, 21.0435928], [105.7292995, 21.043586], [105.7292868, 21.043579], [105.7292742, 21.0435722], [105.7292616, 21.0435666], [105.7292491, 21.0435637], [105.7292366, 21.0435645], [105.7292243, 21.0435689], [105.729212, 21.043575], [105.7291996, 21.0435815], [105.729187, 21.0435877], [105.7291744, 21.0435939], [105.7291616, 21.0436004], [105.729149, 21.0436071], [105.7291363, 21.0436139], [105.7291238, 21.043621], [105.7291114, 21.0436282], [105.7290991, 21.0436356], [105.7290869, 21.0436429], [105.7290743, 21.0436498], [105.7290616, 21.0436566], [105.7290489, 21.0436632], [105.7290376, 21.0436696], [105.7290298, 21.0436744], [105.7290246, 21.0436772], [105.7290218, 21.0436785], [105.729021, 21.0436791], [105.7290218, 21.0436793], [105.7290248, 21.043679], [105.7290306, 21.0436776], [105.7290397, 21.0436754], [105.7290512, 21.0436731], [105.7290637, 21.0436706], [105.729077, 21.0436685], [105.729091, 21.0436668], [105.7291059, 21.043665], [105.7291209, 21.043663], [105.7291357, 21.0436607], [105.7291507, 21.0436584], [105.7291652, 21.0436558], [105.7291791, 21.0436533], [105.7291931, 21.0436511], [105.7292074, 21.0436487], [105.7292211, 21.0436462], [105.7292346, 21.0436436], [105.7292482, 21.0436411], [105.7292621, 21.0436383], [105.7292747, 21.0436369], [105.729285, 21.0436387], [105.729292, 21.043645], [105.7292953, 21.0436559], [105.7292967, 21.0436686], [105.7292973, 21.0436817], [105.7292977, 21.0436943], [105.729298, 21.0437065], [105.7292972, 21.0437194], [105.7292962, 21.0437328], [105.7292955, 21.0437467], [105.729295, 21.0437605], [105.7292944, 21.0437742], [105.7292941, 21.0437878], [105.7292942, 21.0438015], [105.7292944, 21.0438152], [105.7292945, 21.0438289], [105.7292945, 21.0438426], [105.7292944, 21.0438562], [105.7292941, 21.0438698], [105.729294, 21.0438832], [105.7292942, 21.0438965], [105.7292944, 21.04391], [105.7292945, 21.0439234], [105.7292955, 21.0439359], [105.7292992, 21.0439461], [105.7293063, 21.0439529], [105.7293169, 21.0439559], [105.7293296, 21.0439566], [105.7293433, 21.0439567], [105.7293576, 21.0439571], [105.729372, 21.0439574], [105.7293858, 21.0439567], [105.7293973, 21.0439532], [105.7294048, 21.0439466], [105.7294085, 21.0439363], [105.7294095, 21.043924], [105.7294098, 21.0439113], [105.7294104, 21.0438985], [105.7294113, 21.0438854], [105.7294118, 21.0438718], [105.7294117, 21.0438579], [105.7294116, 21.0438441], [105.7294112, 21.0438304], [105.7294109, 21.0438168], [105.7294108, 21.0438032], [105.7294106, 21.0437897], [105.7294106, 21.0437763], [105.7294107, 21.0437631], [105.7294106, 21.0437498], [105.7294104, 21.0437365], [105.7294103, 21.0437233], [105.7294101, 21.0437101], [105.7294099, 21.0436966], [105.7294097, 21.0436831], [105.7294097, 21.04367], [105.7294098, 21.0436575], [105.7294099, 21.0436468], [105.7294099, 21.0436391], [105.7294097, 21.0436347], [105.7294096, 21.0436327], [105.7294096, 21.0436318], [105.7294095, 21.0436313], [105.7294094, 21.0436307], [105.7294094, 21.0436303], [105.7294094, 21.0436304], [105.7294092, 21.0436306], [105.7294089, 21.0436306], [105.7294086, 21.043631], [105.7294085, 21.0436313], [105.7294086, 21.0436314], [105.7294086, 21.0436314], [105.7294086, 21.0436315], [105.729409, 21.0436315], [105.7294094, 21.0436315], [105.7294089, 21.0436317], [105.7294065, 21.0436336], [105.7294022, 21.043638], [105.7293953, 21.043645], [105.7293862, 21.0436535], [105.7293763, 21.0436626], [105.7293668, 21.0436718], [105.7293571, 21.0436811], [105.7293469, 21.0436906], [105.7293364, 21.0436999], [105.7293261, 21.043709], [105.7293161, 21.0437185], [105.7293058, 21.0437287], [105.7292955, 21.043739], [105.7292852, 21.0437488], [105.7292748, 21.0437582], [105.7292645, 21.0437672], [105.7292548, 21.0437761], [105.7292465, 21.0437845], [105.7292401, 21.043791], [105.7292358, 21.0437948], [105.7292336, 21.0437964], [105.7292329, 21.0437966], [105.7292329, 21.0437962], [105.7292331, 21.0437963], [105.7292336, 21.0437964], [105.7292341, 21.0437965], [105.7292346, 21.0437964], [105.7292349, 21.0437964], [105.7292349, 21.0437964], [105.7292352, 21.0437962], [105.7292355, 21.0437961], [105.7292355, 21.043796], [105.7292352, 21.043796], [105.729235, 21.0437959], [105.7292352, 21.0437958], [105.7292355, 21.043796], [105.7292359, 21.0437967], [105.729236, 21.0437973], [105.729236, 21.0437969], [105.7292357, 21.043796], [105.7292354, 21.0437954], [105.7292347, 21.0437947], [105.7292343, 21.0437946], [105.7292345, 21.0437949], [105.729235, 21.0437954], [105.7292352, 21.0437957], [105.7292353, 21.0437959], [105.7292354, 21.0437958], [105.7292354, 21.0437956], [105.7292354, 21.0437954], [105.7292354, 21.0437956], [105.7292353, 21.0437956], [105.7292351, 21.0437956], [105.729235, 21.0437956], [105.7292351, 21.0437957], [105.7292351, 21.0437956], [105.7292353, 21.0437954], [105.7292352, 21.0437954], [105.729235, 21.0437959], [105.7292348, 21.0437962], [105.7292348, 21.0437963], [105.729235, 21.0437963], [105.7292348, 21.043796], [105.7292347, 21.0437955], [105.7292346, 21.0437952], [105.7292347, 21.0437954], [105.729235, 21.0437956], [105.7292353, 21.0437957], [105.7292352, 21.0437956], [105.7292347, 21.0437956], [105.7292354, 21.0437954], [105.7292354, 21.0437955], [105.7292355, 21.0437956], [105.7292357, 21.0437957], [105.729236, 21.0437958], [105.7292363, 21.043796]]}, "properties": {"flight_id": "008-20261102-033039", "mode": "AUTO Waypoint", "frames": 279}}]};
+    const INITIAL_DEFECTS = {"type": "FeatureCollection", "metadata": {"project": "NEXUS 2026 \u2014 Team UIA (NEXUS2026-B019)", "record_count": 26}, "features": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292255, 21.0437938]}, "properties": {"record_id": "DEF-001", "class_name": "transverse_crack", "confidence_mean": 0.7968, "confidence_max": 0.96, "frame_count": 60, "source_frames": ["20261102_008_f0001.jpg", "20261102_008_f0003.jpg", "20261102_008_f0004.jpg", "20261102_008_f0005.jpg", "20261102_008_f0006.jpg", "20261102_008_f0007.jpg", "20261102_008_f0008.jpg", "20261102_008_f0009.jpg", "20261102_008_f0010.jpg", "20261102_008_f0011.jpg", "20261102_008_f0012.jpg", "20261102_008_f0013.jpg", "20261102_008_f0218.jpg", "20261102_008_f0219.jpg", "20261102_008_f0220.jpg", "20261102_008_f0221.jpg", "20261102_008_f0222.jpg", "20261102_008_f0223.jpg", "20261102_008_f0224.jpg", "20261102_008_f0225.jpg", "20261102_008_f0227.jpg", "20261102_008_f0229.jpg", "20261102_008_f0230.jpg", "20261102_008_f0231.jpg", "20261102_008_f0232.jpg", "20261102_008_f0233.jpg", "20261102_008_f0234.jpg", "20261102_008_f0235.jpg", "20261102_008_f0236.jpg", "20261102_008_f0237.jpg", "20261102_008_f0238.jpg", "20261102_008_f0239.jpg", "20261102_008_f0240.jpg", "20261102_008_f0241.jpg", "20261102_008_f0242.jpg", "20261102_008_f0243.jpg", "20261102_008_f0244.jpg", "20261102_008_f0245.jpg", "20261102_008_f0246.jpg", "20261102_008_f0247.jpg", "20261102_008_f0248.jpg", "20261102_008_f0249.jpg", "20261102_008_f0251.jpg", "20261102_008_f0253.jpg", "20261102_008_f0255.jpg", "20261102_008_f0256.jpg", "20261102_008_f0257.jpg", "20261102_008_f0258.jpg", "20261102_008_f0259.jpg", "20261102_008_f0260.jpg", "20261102_008_f0261.jpg", "20261102_008_f0262.jpg", "20261102_008_f0264.jpg", "20261102_008_f0268.jpg", "20261102_008_f0269.jpg", "20261102_008_f0270.jpg", "20261102_008_f0274.jpg", "20261102_008_f0275.jpg", "20261102_008_f0277.jpg", "20261102_008_f0278.jpg"], "representative_frame": "20261102_008_f0001.jpg", "spread_m": 1.41, "ambiguous": true, "review_status": "flagged", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292398, 21.0438064]}, "properties": {"record_id": "DEF-002", "class_name": "longitudinal_crack", "confidence_mean": 0.8082, "confidence_max": 0.96, "frame_count": 57, "source_frames": ["20261102_008_f0005.jpg", "20261102_008_f0007.jpg", "20261102_008_f0008.jpg", "20261102_008_f0009.jpg", "20261102_008_f0012.jpg", "20261102_008_f0013.jpg", "20261102_008_f0014.jpg", "20261102_008_f0219.jpg", "20261102_008_f0220.jpg", "20261102_008_f0221.jpg", "20261102_008_f0222.jpg", "20261102_008_f0223.jpg", "20261102_008_f0224.jpg", "20261102_008_f0225.jpg", "20261102_008_f0227.jpg", "20261102_008_f0228.jpg", "20261102_008_f0229.jpg", "20261102_008_f0230.jpg", "20261102_008_f0231.jpg", "20261102_008_f0232.jpg", "20261102_008_f0233.jpg", "20261102_008_f0234.jpg", "20261102_008_f0235.jpg", "20261102_008_f0236.jpg", "20261102_008_f0237.jpg", "20261102_008_f0238.jpg", "20261102_008_f0239.jpg", "20261102_008_f0240.jpg", "20261102_008_f0241.jpg", "20261102_008_f0242.jpg", "20261102_008_f0243.jpg", "20261102_008_f0244.jpg", "20261102_008_f0245.jpg", "20261102_008_f0246.jpg", "20261102_008_f0247.jpg", "20261102_008_f0248.jpg", "20261102_008_f0249.jpg", "20261102_008_f0250.jpg", "20261102_008_f0251.jpg", "20261102_008_f0252.jpg", "20261102_008_f0253.jpg", "20261102_008_f0254.jpg", "20261102_008_f0255.jpg", "20261102_008_f0256.jpg", "20261102_008_f0257.jpg", "20261102_008_f0258.jpg", "20261102_008_f0259.jpg", "20261102_008_f0260.jpg", "20261102_008_f0261.jpg", "20261102_008_f0262.jpg", "20261102_008_f0263.jpg", "20261102_008_f0264.jpg", "20261102_008_f0265.jpg", "20261102_008_f0275.jpg", "20261102_008_f0276.jpg", "20261102_008_f0277.jpg", "20261102_008_f0278.jpg"], "representative_frame": "20261102_008_f0009.jpg", "spread_m": 1.457, "ambiguous": true, "review_status": "flagged", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7294015, 21.0439466]}, "properties": {"record_id": "DEF-003", "class_name": "longitudinal_crack", "confidence_mean": 0.96, "confidence_max": 0.96, "frame_count": 1, "source_frames": ["20261102_008_f0163.jpg"], "representative_frame": "20261102_008_f0163.jpg", "spread_m": 0.0, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292539, 21.0437844]}, "properties": {"record_id": "DEF-004", "class_name": "pothole", "confidence_mean": 0.792, "confidence_max": 0.96, "frame_count": 46, "source_frames": ["20261102_008_f0009.jpg", "20261102_008_f0010.jpg", "20261102_008_f0011.jpg", "20261102_008_f0012.jpg", "20261102_008_f0218.jpg", "20261102_008_f0219.jpg", "20261102_008_f0220.jpg", "20261102_008_f0221.jpg", "20261102_008_f0222.jpg", "20261102_008_f0223.jpg", "20261102_008_f0224.jpg", "20261102_008_f0225.jpg", "20261102_008_f0227.jpg", "20261102_008_f0228.jpg", "20261102_008_f0229.jpg", "20261102_008_f0230.jpg", "20261102_008_f0231.jpg", "20261102_008_f0232.jpg", "20261102_008_f0234.jpg", "20261102_008_f0236.jpg", "20261102_008_f0237.jpg", "20261102_008_f0238.jpg", "20261102_008_f0239.jpg", "20261102_008_f0240.jpg", "20261102_008_f0241.jpg", "20261102_008_f0243.jpg", "20261102_008_f0244.jpg", "20261102_008_f0246.jpg", "20261102_008_f0247.jpg", "20261102_008_f0248.jpg", "20261102_008_f0249.jpg", "20261102_008_f0251.jpg", "20261102_008_f0253.jpg", "20261102_008_f0254.jpg", "20261102_008_f0256.jpg", "20261102_008_f0257.jpg", "20261102_008_f0258.jpg", "20261102_008_f0259.jpg", "20261102_008_f0275.jpg", "20261102_008_f0276.jpg", "20261102_008_f0277.jpg", "20261102_008_f0278.jpg"], "representative_frame": "20261102_008_f0246.jpg", "spread_m": 1.253, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7294037, 21.0436274]}, "properties": {"record_id": "DEF-005", "class_name": "pothole", "confidence_mean": 0.7824, "confidence_max": 0.9295, "frame_count": 25, "source_frames": ["20261102_008_f0073.jpg", "20261102_008_f0074.jpg", "20261102_008_f0075.jpg", "20261102_008_f0185.jpg", "20261102_008_f0186.jpg", "20261102_008_f0187.jpg", "20261102_008_f0188.jpg", "20261102_008_f0189.jpg", "20261102_008_f0190.jpg", "20261102_008_f0191.jpg", "20261102_008_f0192.jpg", "20261102_008_f0193.jpg", "20261102_008_f0194.jpg", "20261102_008_f0195.jpg", "20261102_008_f0196.jpg", "20261102_008_f0197.jpg", "20261102_008_f0198.jpg", "20261102_008_f0199.jpg", "20261102_008_f0200.jpg", "20261102_008_f0201.jpg", "20261102_008_f0202.jpg", "20261102_008_f0203.jpg", "20261102_008_f0204.jpg", "20261102_008_f0205.jpg", "20261102_008_f0206.jpg"], "representative_frame": "20261102_008_f0204.jpg", "spread_m": 1.359, "ambiguous": true, "review_status": "flagged", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7293589, 21.0436677]}, "properties": {"record_id": "DEF-006", "class_name": "longitudinal_crack", "confidence_mean": 0.8682, "confidence_max": 0.9275, "frame_count": 6, "source_frames": ["20261102_008_f0206.jpg", "20261102_008_f0207.jpg", "20261102_008_f0208.jpg", "20261102_008_f0209.jpg", "20261102_008_f0210.jpg", "20261102_008_f0211.jpg"], "representative_frame": "20261102_008_f0210.jpg", "spread_m": 1.386, "ambiguous": true, "review_status": "flagged", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292569, 21.043787]}, "properties": {"record_id": "DEF-007", "class_name": "transverse_crack", "confidence_mean": 0.7731, "confidence_max": 0.9126, "frame_count": 30, "source_frames": ["20261102_008_f0218.jpg", "20261102_008_f0219.jpg", "20261102_008_f0220.jpg", "20261102_008_f0221.jpg", "20261102_008_f0222.jpg", "20261102_008_f0223.jpg", "20261102_008_f0224.jpg", "20261102_008_f0225.jpg", "20261102_008_f0227.jpg", "20261102_008_f0228.jpg", "20261102_008_f0229.jpg", "20261102_008_f0230.jpg", "20261102_008_f0231.jpg", "20261102_008_f0232.jpg", "20261102_008_f0235.jpg", "20261102_008_f0236.jpg", "20261102_008_f0237.jpg", "20261102_008_f0238.jpg", "20261102_008_f0240.jpg", "20261102_008_f0241.jpg", "20261102_008_f0243.jpg", "20261102_008_f0244.jpg", "20261102_008_f0246.jpg", "20261102_008_f0247.jpg", "20261102_008_f0248.jpg", "20261102_008_f0249.jpg", "20261102_008_f0253.jpg", "20261102_008_f0254.jpg", "20261102_008_f0276.jpg", "20261102_008_f0278.jpg"], "representative_frame": "20261102_008_f0244.jpg", "spread_m": 0.984, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7291207, 21.0436622]}, "properties": {"record_id": "DEF-008", "class_name": "longitudinal_crack", "confidence_mean": 0.9029, "confidence_max": 0.9101, "frame_count": 2, "source_frames": ["20261102_008_f0116.jpg", "20261102_008_f0117.jpg"], "representative_frame": "20261102_008_f0116.jpg", "spread_m": 0.724, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292445, 21.0437857]}, "properties": {"record_id": "DEF-009", "class_name": "transverse_crack", "confidence_mean": 0.8064, "confidence_max": 0.908, "frame_count": 6, "source_frames": ["20261102_008_f0226.jpg", "20261102_008_f0233.jpg", "20261102_008_f0245.jpg", "20261102_008_f0250.jpg", "20261102_008_f0252.jpg", "20261102_008_f0255.jpg"], "representative_frame": "20261102_008_f0226.jpg", "spread_m": 0.915, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292397, 21.0437795]}, "properties": {"record_id": "DEF-010", "class_name": "pothole", "confidence_mean": 0.7827, "confidence_max": 0.9076, "frame_count": 37, "source_frames": ["20261102_008_f0011.jpg", "20261102_008_f0217.jpg", "20261102_008_f0218.jpg", "20261102_008_f0219.jpg", "20261102_008_f0220.jpg", "20261102_008_f0221.jpg", "20261102_008_f0222.jpg", "20261102_008_f0223.jpg", "20261102_008_f0225.jpg", "20261102_008_f0226.jpg", "20261102_008_f0227.jpg", "20261102_008_f0228.jpg", "20261102_008_f0229.jpg", "20261102_008_f0230.jpg", "20261102_008_f0231.jpg", "20261102_008_f0232.jpg", "20261102_008_f0233.jpg", "20261102_008_f0235.jpg", "20261102_008_f0236.jpg", "20261102_008_f0237.jpg", "20261102_008_f0243.jpg", "20261102_008_f0244.jpg", "20261102_008_f0245.jpg", "20261102_008_f0246.jpg", "20261102_008_f0247.jpg", "20261102_008_f0249.jpg", "20261102_008_f0250.jpg", "20261102_008_f0252.jpg", "20261102_008_f0253.jpg", "20261102_008_f0254.jpg", "20261102_008_f0255.jpg", "20261102_008_f0276.jpg"], "representative_frame": "20261102_008_f0230.jpg", "spread_m": 1.441, "ambiguous": true, "review_status": "flagged", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7294086, 21.0439364]}, "properties": {"record_id": "DEF-011", "class_name": "longitudinal_crack", "confidence_mean": 0.7922, "confidence_max": 0.9046, "frame_count": 4, "source_frames": ["20261102_008_f0044.jpg", "20261102_008_f0045.jpg", "20261102_008_f0046.jpg", "20261102_008_f0162.jpg"], "representative_frame": "20261102_008_f0045.jpg", "spread_m": 0.585, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.729086, 21.0436574]}, "properties": {"record_id": "DEF-012", "class_name": "pothole", "confidence_mean": 0.8158, "confidence_max": 0.9013, "frame_count": 5, "source_frames": ["20261102_008_f0098.jpg", "20261102_008_f0099.jpg", "20261102_008_f0100.jpg", "20261102_008_f0114.jpg", "20261102_008_f0115.jpg"], "representative_frame": "20261102_008_f0114.jpg", "spread_m": 1.029, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292415, 21.0437891]}, "properties": {"record_id": "DEF-013", "class_name": "pothole", "confidence_mean": 0.7843, "confidence_max": 0.8887, "frame_count": 11, "source_frames": ["20261102_008_f0012.jpg", "20261102_008_f0234.jpg", "20261102_008_f0239.jpg", "20261102_008_f0241.jpg", "20261102_008_f0242.jpg", "20261102_008_f0245.jpg", "20261102_008_f0250.jpg", "20261102_008_f0251.jpg", "20261102_008_f0277.jpg", "20261102_008_f0278.jpg"], "representative_frame": "20261102_008_f0242.jpg", "spread_m": 1.049, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7294488, 21.0436833]}, "properties": {"record_id": "DEF-014", "class_name": "longitudinal_crack", "confidence_mean": 0.8246, "confidence_max": 0.8739, "frame_count": 2, "source_frames": ["20261102_008_f0069.jpg", "20261102_008_f0070.jpg"], "representative_frame": "20261102_008_f0070.jpg", "spread_m": 0.307, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7293148, 21.0440107]}, "properties": {"record_id": "DEF-015", "class_name": "transverse_crack", "confidence_mean": 0.8275, "confidence_max": 0.8723, "frame_count": 3, "source_frames": ["20261102_008_f0037.jpg", "20261102_008_f0038.jpg", "20261102_008_f0039.jpg"], "representative_frame": "20261102_008_f0037.jpg", "spread_m": 0.444, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292854, 21.0438556]}, "properties": {"record_id": "DEF-016", "class_name": "pothole", "confidence_mean": 0.7786, "confidence_max": 0.8651, "frame_count": 2, "source_frames": ["20261102_008_f0145.jpg", "20261102_008_f0146.jpg"], "representative_frame": "20261102_008_f0145.jpg", "spread_m": 0.493, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292532, 21.0437962]}, "properties": {"record_id": "DEF-017", "class_name": "transverse_crack", "confidence_mean": 0.8026, "confidence_max": 0.862, "frame_count": 5, "source_frames": ["20261102_008_f0234.jpg", "20261102_008_f0239.jpg", "20261102_008_f0242.jpg", "20261102_008_f0251.jpg", "20261102_008_f0277.jpg"], "representative_frame": "20261102_008_f0277.jpg", "spread_m": 0.567, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292351, 21.0438967]}, "properties": {"record_id": "DEF-018", "class_name": "longitudinal_crack", "confidence_mean": 0.7873, "confidence_max": 0.8609, "frame_count": 3, "source_frames": ["20261102_008_f0019.jpg", "20261102_008_f0020.jpg", "20261102_008_f0021.jpg"], "representative_frame": "20261102_008_f0019.jpg", "spread_m": 0.88, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292911, 21.0436601]}, "properties": {"record_id": "DEF-019", "class_name": "transverse_crack", "confidence_mean": 0.846, "confidence_max": 0.846, "frame_count": 1, "source_frames": ["20261102_008_f0131.jpg"], "representative_frame": "20261102_008_f0131.jpg", "spread_m": 0.0, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292204, 21.0437857]}, "properties": {"record_id": "DEF-020", "class_name": "transverse_crack", "confidence_mean": 0.7407, "confidence_max": 0.8395, "frame_count": 8, "source_frames": ["20261102_008_f0226.jpg", "20261102_008_f0228.jpg", "20261102_008_f0252.jpg", "20261102_008_f0254.jpg", "20261102_008_f0263.jpg", "20261102_008_f0265.jpg", "20261102_008_f0267.jpg", "20261102_008_f0276.jpg"], "representative_frame": "20261102_008_f0226.jpg", "spread_m": 0.896, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292327, 21.0438094]}, "properties": {"record_id": "DEF-021", "class_name": "transverse_crack", "confidence_mean": 0.8227, "confidence_max": 0.8227, "frame_count": 1, "source_frames": ["20261102_008_f0002.jpg"], "representative_frame": "20261102_008_f0002.jpg", "spread_m": 0.0, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.729449, 21.0436718]}, "properties": {"record_id": "DEF-022", "class_name": "longitudinal_crack", "confidence_mean": 0.8226, "confidence_max": 0.8226, "frame_count": 1, "source_frames": ["20261102_008_f0068.jpg"], "representative_frame": "20261102_008_f0068.jpg", "spread_m": 0.0, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292294, 21.0437963]}, "properties": {"record_id": "DEF-023", "class_name": "longitudinal_crack", "confidence_mean": 0.8085, "confidence_max": 0.8085, "frame_count": 1, "source_frames": ["20261102_008_f0226.jpg"], "representative_frame": "20261102_008_f0226.jpg", "spread_m": 0.0, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292938, 21.04359]}, "properties": {"record_id": "DEF-024", "class_name": "transverse_crack", "confidence_mean": 0.6863, "confidence_max": 0.7889, "frame_count": 3, "source_frames": ["20261102_008_f0081.jpg", "20261102_008_f0082.jpg", "20261102_008_f0083.jpg"], "representative_frame": "20261102_008_f0083.jpg", "spread_m": 0.624, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.729456, 21.0439022]}, "properties": {"record_id": "DEF-025", "class_name": "pothole", "confidence_mean": 0.7378, "confidence_max": 0.7856, "frame_count": 4, "source_frames": ["20261102_008_f0050.jpg", "20261102_008_f0051.jpg", "20261102_008_f0052.jpg", "20261102_008_f0053.jpg"], "representative_frame": "20261102_008_f0050.jpg", "spread_m": 0.79, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [105.7292138, 21.0437964]}, "properties": {"record_id": "DEF-026", "class_name": "transverse_crack", "confidence_mean": 0.7092, "confidence_max": 0.7217, "frame_count": 3, "source_frames": ["20261102_008_f0250.jpg", "20261102_008_f0266.jpg", "20261102_008_f0272.jpg"], "representative_frame": "20261102_008_f0266.jpg", "spread_m": 0.424, "ambiguous": false, "review_status": "pending", "route_id": "flight-008-segA"}}]};
+    let records = INITIAL_DEFECTS.features.map(f => ({
+      ...f.properties,
+      lat: f.geometry.coordinates[1],
+      lon: f.geometry.coordinates[0],
+      edited: false
+    }));
+    let selectedId = records[0]?.record_id || null;
+    const startMs = Date.now();
+    setInterval(() => {
+      const s = Math.floor((Date.now() - startMs) / 1000);
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      document.getElementById('timer').textContent = `Review Time: ${mm}:${ss}`;
+    }, 1000);
+
+    const map = L.map('map').setView([records[0].lat, records[0].lon], 19);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 21, attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const trackCoords = FLIGHT_TRACK.features[0].geometry.coordinates.map(c => [c[1], c[0]]);
+    const trackLine = L.polyline(trackCoords, { color: '#38bdf8', weight: 3, opacity: 0.85, dashArray: '6,4' }).addTo(map);
+    map.fitBounds(trackLine.getBounds().pad(0.18));
+
+    const classColors = { pothole: '#ef4444', longitudinal_crack: '#f97316', transverse_crack: '#a855f7' };
+    const markerLayer = L.layerGroup().addTo(map);
+    let dragMarker = null;
+
+    function filteredRecords() {
+      const fc = document.getElementById('filterClass').value;
+      const fs = document.getElementById('filterStatus').value;
+      return records.filter(r => (fc === 'all' || r.class_name === fc) && (fs === 'all' || r.review_status === fs));
+    }
+
+    function render() {
+      markerLayer.clearLayers();
+      if (dragMarker) { map.removeLayer(dragMarker); dragMarker = null; }
+      const listEl = document.getElementById('recordList');
+      listEl.innerHTML = '';
+
+      const visible = filteredRecords();
+      document.getElementById('countLabel').textContent = `Showing ${visible.length} / ${records.length} merged records`;
+      document.getElementById('kpiTotal').textContent = records.length;
+      document.getElementById('kpiConfirmed').textContent = records.filter(r => r.review_status === 'confirmed').length;
+      document.getElementById('kpiFlagged').textContent = records.filter(r => r.review_status === 'flagged').length;
+      document.getElementById('kpiRejected').textContent = records.filter(r => r.review_status === 'rejected').length;
+
+      visible.forEach(r => {
+        const isSel = r.record_id === selectedId;
+        const m = L.circleMarker([r.lat, r.lon], {
+          radius: isSel ? 9 : 6.5,
+          fillColor: classColors[r.class_name] || '#38bdf8',
+          color: isSel ? '#ffffff' : '#0f172a',
+          weight: isSel ? 2.5 : 1.5,
+          fillOpacity: r.review_status === 'rejected' ? 0.3 : 0.92
+        }).addTo(markerLayer);
+        m.bindTooltip(`${r.record_id} · ${r.class_name} (${(r.confidence_mean*100).toFixed(0)}%)`);
+        m.on('click', () => { selectedId = r.record_id; render(); });
+
+        const card = document.createElement('div');
+        card.className = 'card' + (isSel ? ' active' : '');
+        card.innerHTML = `
+          <div class="card-top">
+            <strong>${r.record_id}</strong>
+            <span class="badge b-${r.review_status}">${r.review_status.toUpperCase()}</span>
+          </div>
+          <div style="margin-bottom:4px"><span class="badge b-${r.class_name}">${r.class_name.replace('_',' ')}</span></div>
+          <div class="meta">Frames: ${r.frame_count} · Conf: ${(r.confidence_mean*100).toFixed(1)}% · Spread: ${r.spread_m} m</div>
+          <div class="meta">${r.lat.toFixed(6)}, ${r.lon.toFixed(6)} ${r.edited ? '(Adjusted)' : ''}</div>
+        `;
+        card.onclick = () => { selectedId = r.record_id; map.panTo([r.lat, r.lon]); render(); };
+        listEl.appendChild(card);
+      });
+      renderDetail();
+    }
+
+    function renderDetail() {
+      const r = records.find(x => x.record_id === selectedId);
+      const el = document.getElementById('detailPane');
+      if (!r) { el.innerHTML = '<div class="meta">No record selected.</div>'; return; }
+      const col = classColors[r.class_name] || '#38bdf8';
+      el.innerHTML = `
+        <h3 style="margin:0 0 6px 0; font-size:15px">${r.record_id} — ${r.class_name.replace('_',' ')}</h3>
+        <div class="meta">Route: ${r.route_id}</div>
+        <div class="meta">Position: ${r.lat.toFixed(7)}, ${r.lon.toFixed(7)}</div>
+        <div class="meta">Confidence: mean ${(r.confidence_mean*100).toFixed(1)}% / max ${(r.confidence_max*100).toFixed(1)}%</div>
+        <div class="meta">Merged Frames: ${r.frame_count} (cluster spread ${r.spread_m} m)</div>
+        <div class="crop-box">
+          <svg width="260" height="130" viewBox="0 0 260 130">
+            <rect x="0" y="0" width="260" height="130" fill="#1e293b"/>
+            <text x="10" y="18" fill="#94a3b8" font-size="10">Evidence Crop Trace: ${r.representative_frame}</text>
+            <rect x="65" y="34" width="130" height="68" fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="5,3"/>
+            <text x="72" y="50" fill="${col}" font-size="11" font-weight="bold">${r.class_name} ${(r.confidence_max*100).toFixed(0)}%</text>
+            <text x="10" y="120" fill="#64748b" font-size="9.5">Source frames: ${r.source_frames.slice(0,3).join(', ')}${r.source_frames.length>3?' ...':''}</text>
+          </svg>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button class="success" style="flex:1" onclick="setStatus('${r.record_id}','confirmed')">Confirm</button>
+          <button class="danger" style="flex:1" onclick="setStatus('${r.record_id}','rejected')">Reject</button>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <button class="primary" style="flex:1" onclick="enableDrag('${r.record_id}')">Adjust Location (Drag Pin)</button>
+        </div>
+        ${r.ambiguous ? '<div class="hint">Flagged ambiguous: cluster spread near merge radius or single-frame low confidence. Verify before export.</div>' : ''}
+      `;
+    }
+
+    function setStatus(id, status) {
+      const r = records.find(x => x.record_id === id);
+      if (r) { r.review_status = status; render(); }
+    }
+
+    function enableDrag(id) {
+      const r = records.find(x => x.record_id === id);
+      if (!r) return;
+      if (dragMarker) map.removeLayer(dragMarker);
+      dragMarker = L.marker([r.lat, r.lon], { draggable: true }).addTo(map);
+      dragMarker.bindPopup('Drag pin to corrected defect position').openPopup();
+      dragMarker.on('dragend', (e) => {
+        const pos = e.target.getLatLng();
+        r.lat = pos.lat; r.lon = pos.lng; r.edited = true;
+        render();
+      });
+    }
+
+    function downloadText(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    function exportGeoJSON() {
+      const verified = filteredRecords().filter(r => r.review_status !== 'rejected');
+      const fc = {
+        type: 'FeatureCollection',
+        features: verified.map(r => ({
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [Number(r.lon.toFixed(7)), Number(r.lat.toFixed(7))] },
+          properties: r
+        }))
+      };
+      downloadText('nexus2026_uia_worklist.geojson', JSON.stringify(fc, null, 2), 'application/geo+json');
+    }
+
+    function exportCSV() {
+      const verified = filteredRecords().filter(r => r.review_status !== 'rejected');
+      const header = 'record_id,route_id,class_name,latitude,longitude,confidence_mean,frame_count,review_status,representative_frame\n';
+      const rows = verified.map(r =>
+        `${r.record_id},${r.route_id},${r.class_name},${r.lat.toFixed(7)},${r.lon.toFixed(7)},${r.confidence_mean.toFixed(4)},${r.frame_count},${r.review_status},${r.representative_frame}`
+      ).join('\n');
+      downloadText('nexus2026_uia_worklist.csv', header + rows, 'text/csv');
+    }
+
+    render();
+  </script>
+</body>
+</html>

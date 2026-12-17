@@ -1,0 +1,38 @@
+{
+  "verification_type": "Geometric & Pipeline Verification on Real Recorded UAV Flight Poses (Synthetic Road Targets)",
+  "flight_log": "008-20261102-033039.bin (2026-11-02 outdoor AUTO waypoint flight)",
+  "camera_profile": "OV3660 ESP32-S3 N16R8 (640x480, fx=fy=1016.1 px, nadir mount)",
+  "flight_summary": {
+    "raw_pose_samples": 1374,
+    "captured_frames_2hz": 279,
+    "duration_s": 168.7,
+    "alt_median_m": 9.27,
+    "alt_max_m": 15.21,
+    "roll_rms_deg": 3.44,
+    "pitch_rms_deg": 4.33,
+    "tilt_max_deg": 17.26
+  },
+  "frame_level_geolocation": {
+    "total_projected_detections": 327,
+    "camera_baseline_median_m": 1.687,
+    "camera_baseline_p95_m": 2.952,
+    "pose_projection_median_m": 0.644,
+    "pose_projection_p95_m": 1.306,
+    "median_error_reduction_pct": 61.8
+  },
+  "map_level_after_merging": {
+    "merge_radius_m": 1.5,
+    "match_tolerance_m": 2.0,
+    "ground_truth_placed": 18,
+    "ground_truth_visible_in_fov": 17,
+    "merged_records_total": 26,
+    "matched_true_positives": 17,
+    "missed_ground_truth": 1,
+    "duplicate_records": 9,
+    "false_records": 0,
+    "map_recall_all_gt_pct": 94.4,
+    "map_recall_visible_gt_pct": 100.0,
+    "map_median_error_m": 0.279,
+    "map_p95_error_m": 0.755
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "model": "YOLO11s",
+  "gpu": "NVIDIA L4",
+  "amp_autocast": true,
+  "workers": 12,
+  "batch": 32,
+  "epochs": 30,
+  "imgsz": 640,
+  "dataset": "Official RDD2022 Figshare (DOI:10.6084/m9.figshare.21431547): ['China_Drone', 'Czech', 'India']",
+  "train_images": 4210,
+  "val_images": 862,
+  "instance_counts": {
+    "train": {
+      "0": 3325,
+      "1": 1454,
+      "2": 2870
+    },
+    "val": {
+      "0": 644,
+      "1": 276,
+      "2": 600
+    }
+  },
+  "metrics": [
+    {
+      "Class": "longitudinal_crack",
+      "Precision": 0.5605,
+      "Recall": 0.5031,
+      "mAP@0.50": 0.4989,
+      "mAP@0.50:0.95": 0.2212
+    },
+    {
+      "Class": "transverse_crack",
+      "Precision": 0.577,
+      "Recall": 0.6377,
+      "mAP@0.50": 0.6316,
+      "mAP@0.50:0.95": 0.3383
+    },
+    {
+      "Class": "pothole",
+      "Precision": 0.5978,
+      "Recall": 0.3468,
+      "mAP@0.50": 0.4244,
+      "mAP@0.50:0.95": 0.1608
+    },
+    {
+      "Class": "ALL (Macro)",
+      "Precision": 0.5784,
+      "Recall": 0.4959,
+      "mAP@0.50": 0.5183,
+      "mAP@0.50:0.95": 0.2401
+    }
+  ]
+}

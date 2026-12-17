@@ -1,0 +1,62 @@
+{
+  "stage2b_std": [
+    {
+      "Class": "longitudinal_crack",
+      "Precision": 0.672,
+      "Recall": 0.5633,
+      "mAP@0.50": 0.638,
+      "mAP@0.50:0.95": 0.3277
+    },
+    {
+      "Class": "transverse_crack",
+      "Precision": 0.7261,
+      "Recall": 0.6983,
+      "mAP@0.50": 0.7427,
+      "mAP@0.50:0.95": 0.4055
+    },
+    {
+      "Class": "pothole",
+      "Precision": 0.8401,
+      "Recall": 0.5714,
+      "mAP@0.50": 0.662,
+      "mAP@0.50:0.95": 0.3873
+    },
+    {
+      "Class": "ALL (Macro)",
+      "Precision": 0.7461,
+      "Recall": 0.611,
+      "mAP@0.50": 0.6809,
+      "mAP@0.50:0.95": 0.3735
+    }
+  ],
+  "stage2b_tta": [
+    {
+      "Class": "longitudinal_crack",
+      "Precision": 0.6636,
+      "Recall": 0.6694,
+      "mAP@0.50": 0.7133,
+      "mAP@0.50:0.95": 0.3794
+    },
+    {
+      "Class": "transverse_crack",
+      "Precision": 0.6756,
+      "Recall": 0.7586,
+      "mAP@0.50": 0.7767,
+      "mAP@0.50:0.95": 0.4373
+    },
+    {
+      "Class": "pothole",
+      "Precision": 0.8187,
+      "Recall": 0.619,
+      "mAP@0.50": 0.7201,
+      "mAP@0.50:0.95": 0.411
+    },
+    {
+      "Class": "ALL (Macro)",
+      "Precision": 0.7193,
+      "Recall": 0.6824,
+      "mAP@0.50": 0.7367,
+      "mAP@0.50:0.95": 0.4092
+    }
+  ]
+}

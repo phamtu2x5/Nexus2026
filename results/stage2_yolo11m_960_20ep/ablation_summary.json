@@ -1,0 +1,107 @@
+{
+  "split": "Sequential road-segment split on RDD2022 China_Drone (top-down UAV)",
+  "train_images": 1448,
+  "val_images": 317,
+  "instance_counts": {
+    "train": {
+      "0": 1181,
+      "1": 1031,
+      "2": 65
+    },
+    "val": {
+      "0": 245,
+      "1": 232,
+      "2": 21
+    }
+  },
+  "stage1_baseline_on_uav": [
+    {
+      "Class": "longitudinal_crack",
+      "Precision": 0.6823,
+      "Recall": 0.6837,
+      "mAP@0.50": 0.7366,
+      "mAP@0.50:0.95": 0.3983
+    },
+    {
+      "Class": "transverse_crack",
+      "Precision": 0.7522,
+      "Recall": 0.7328,
+      "mAP@0.50": 0.8118,
+      "mAP@0.50:0.95": 0.4485
+    },
+    {
+      "Class": "pothole",
+      "Precision": 0.95,
+      "Recall": 0.8571,
+      "mAP@0.50": 0.9174,
+      "mAP@0.50:0.95": 0.6106
+    },
+    {
+      "Class": "ALL (Macro)",
+      "Precision": 0.7948,
+      "Recall": 0.7579,
+      "mAP@0.50": 0.8219,
+      "mAP@0.50:0.95": 0.4858
+    }
+  ],
+  "stage2_yolo11m_960": [
+    {
+      "Class": "longitudinal_crack",
+      "Precision": 0.5686,
+      "Recall": 0.4816,
+      "mAP@0.50": 0.559,
+      "mAP@0.50:0.95": 0.2774
+    },
+    {
+      "Class": "transverse_crack",
+      "Precision": 0.5553,
+      "Recall": 0.7241,
+      "mAP@0.50": 0.6783,
+      "mAP@0.50:0.95": 0.3315
+    },
+    {
+      "Class": "pothole",
+      "Precision": 0.825,
+      "Recall": 0.4286,
+      "mAP@0.50": 0.5764,
+      "mAP@0.50:0.95": 0.3197
+    },
+    {
+      "Class": "ALL (Macro)",
+      "Precision": 0.6497,
+      "Recall": 0.5448,
+      "mAP@0.50": 0.6045,
+      "mAP@0.50:0.95": 0.3095
+    }
+  ],
+  "stage2_yolo11m_960_tta": [
+    {
+      "Class": "longitudinal_crack",
+      "Precision": 0.7193,
+      "Recall": 0.5061,
+      "mAP@0.50": 0.6343,
+      "mAP@0.50:0.95": 0.3161
+    },
+    {
+      "Class": "transverse_crack",
+      "Precision": 0.6368,
+      "Recall": 0.7155,
+      "mAP@0.50": 0.688,
+      "mAP@0.50:0.95": 0.363
+    },
+    {
+      "Class": "pothole",
+      "Precision": 0.8625,
+      "Recall": 0.4286,
+      "mAP@0.50": 0.6072,
+      "mAP@0.50:0.95": 0.3185
+    },
+    {
+      "Class": "ALL (Macro)",
+      "Precision": 0.7396,
+      "Recall": 0.5501,
+      "mAP@0.50": 0.6432,
+      "mAP@0.50:0.95": 0.3325
+    }
+  ]
+}

@@ -1,0 +1,950 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "project": "NEXUS 2026 \u2014 Team UIA (NEXUS2026-B019)",
+    "record_count": 26
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292255,
+          21.0437938
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-001",
+        "class_name": "transverse_crack",
+        "confidence_mean": 0.7968,
+        "confidence_max": 0.96,
+        "frame_count": 60,
+        "source_frames": [
+          "20261102_008_f0001.jpg",
+          "20261102_008_f0003.jpg",
+          "20261102_008_f0004.jpg",
+          "20261102_008_f0005.jpg",
+          "20261102_008_f0006.jpg",
+          "20261102_008_f0007.jpg",
+          "20261102_008_f0008.jpg",
+          "20261102_008_f0009.jpg",
+          "20261102_008_f0010.jpg",
+          "20261102_008_f0011.jpg",
+          "20261102_008_f0012.jpg",
+          "20261102_008_f0013.jpg",
+          "20261102_008_f0218.jpg",
+          "20261102_008_f0219.jpg",
+          "20261102_008_f0220.jpg",
+          "20261102_008_f0221.jpg",
+          "20261102_008_f0222.jpg",
+          "20261102_008_f0223.jpg",
+          "20261102_008_f0224.jpg",
+          "20261102_008_f0225.jpg",
+          "20261102_008_f0227.jpg",
+          "20261102_008_f0229.jpg",
+          "20261102_008_f0230.jpg",
+          "20261102_008_f0231.jpg",
+          "20261102_008_f0232.jpg",
+          "20261102_008_f0233.jpg",
+          "20261102_008_f0234.jpg",
+          "20261102_008_f0235.jpg",
+          "20261102_008_f0236.jpg",
+          "20261102_008_f0237.jpg",
+          "20261102_008_f0238.jpg",
+          "20261102_008_f0239.jpg",
+          "20261102_008_f0240.jpg",
+          "20261102_008_f0241.jpg",
+          "20261102_008_f0242.jpg",
+          "20261102_008_f0243.jpg",
+          "20261102_008_f0244.jpg",
+          "20261102_008_f0245.jpg",
+          "20261102_008_f0246.jpg",
+          "20261102_008_f0247.jpg",
+          "20261102_008_f0248.jpg",
+          "20261102_008_f0249.jpg",
+          "20261102_008_f0251.jpg",
+          "20261102_008_f0253.jpg",
+          "20261102_008_f0255.jpg",
+          "20261102_008_f0256.jpg",
+          "20261102_008_f0257.jpg",
+          "20261102_008_f0258.jpg",
+          "20261102_008_f0259.jpg",
+          "20261102_008_f0260.jpg",
+          "20261102_008_f0261.jpg",
+          "20261102_008_f0262.jpg",
+          "20261102_008_f0264.jpg",
+          "20261102_008_f0268.jpg",
+          "20261102_008_f0269.jpg",
+          "20261102_008_f0270.jpg",
+          "20261102_008_f0274.jpg",
+          "20261102_008_f0275.jpg",
+          "20261102_008_f0277.jpg",
+          "20261102_008_f0278.jpg"
+        ],
+        "representative_frame": "20261102_008_f0001.jpg",
+        "spread_m": 1.41,
+        "ambiguous": true,
+        "review_status": "flagged",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292398,
+          21.0438064
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-002",
+        "class_name": "longitudinal_crack",
+        "confidence_mean": 0.8082,
+        "confidence_max": 0.96,
+        "frame_count": 57,
+        "source_frames": [
+          "20261102_008_f0005.jpg",
+          "20261102_008_f0007.jpg",
+          "20261102_008_f0008.jpg",
+          "20261102_008_f0009.jpg",
+          "20261102_008_f0012.jpg",
+          "20261102_008_f0013.jpg",
+          "20261102_008_f0014.jpg",
+          "20261102_008_f0219.jpg",
+          "20261102_008_f0220.jpg",
+          "20261102_008_f0221.jpg",
+          "20261102_008_f0222.jpg",
+          "20261102_008_f0223.jpg",
+          "20261102_008_f0224.jpg",
+          "20261102_008_f0225.jpg",
+          "20261102_008_f0227.jpg",
+          "20261102_008_f0228.jpg",
+          "20261102_008_f0229.jpg",
+          "20261102_008_f0230.jpg",
+          "20261102_008_f0231.jpg",
+          "20261102_008_f0232.jpg",
+          "20261102_008_f0233.jpg",
+          "20261102_008_f0234.jpg",
+          "20261102_008_f0235.jpg",
+          "20261102_008_f0236.jpg",
+          "20261102_008_f0237.jpg",
+          "20261102_008_f0238.jpg",
+          "20261102_008_f0239.jpg",
+          "20261102_008_f0240.jpg",
+          "20261102_008_f0241.jpg",
+          "20261102_008_f0242.jpg",
+          "20261102_008_f0243.jpg",
+          "20261102_008_f0244.jpg",
+          "20261102_008_f0245.jpg",
+          "20261102_008_f0246.jpg",
+          "20261102_008_f0247.jpg",
+          "20261102_008_f0248.jpg",
+          "20261102_008_f0249.jpg",
+          "20261102_008_f0250.jpg",
+          "20261102_008_f0251.jpg",
+          "20261102_008_f0252.jpg",
+          "20261102_008_f0253.jpg",
+          "20261102_008_f0254.jpg",
+          "20261102_008_f0255.jpg",
+          "20261102_008_f0256.jpg",
+          "20261102_008_f0257.jpg",
+          "20261102_008_f0258.jpg",
+          "20261102_008_f0259.jpg",
+          "20261102_008_f0260.jpg",
+          "20261102_008_f0261.jpg",
+          "20261102_008_f0262.jpg",
+          "20261102_008_f0263.jpg",
+          "20261102_008_f0264.jpg",
+          "20261102_008_f0265.jpg",
+          "20261102_008_f0275.jpg",
+          "20261102_008_f0276.jpg",
+          "20261102_008_f0277.jpg",
+          "20261102_008_f0278.jpg"
+        ],
+        "representative_frame": "20261102_008_f0009.jpg",
+        "spread_m": 1.457,
+        "ambiguous": true,
+        "review_status": "flagged",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7294015,
+          21.0439466
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-003",
+        "class_name": "longitudinal_crack",
+        "confidence_mean": 0.96,
+        "confidence_max": 0.96,
+        "frame_count": 1,
+        "source_frames": [
+          "20261102_008_f0163.jpg"
+        ],
+        "representative_frame": "20261102_008_f0163.jpg",
+        "spread_m": 0.0,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292539,
+          21.0437844
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-004",
+        "class_name": "pothole",
+        "confidence_mean": 0.792,
+        "confidence_max": 0.96,
+        "frame_count": 46,
+        "source_frames": [
+          "20261102_008_f0009.jpg",
+          "20261102_008_f0010.jpg",
+          "20261102_008_f0011.jpg",
+          "20261102_008_f0012.jpg",
+          "20261102_008_f0218.jpg",
+          "20261102_008_f0219.jpg",
+          "20261102_008_f0220.jpg",
+          "20261102_008_f0221.jpg",
+          "20261102_008_f0222.jpg",
+          "20261102_008_f0223.jpg",
+          "20261102_008_f0224.jpg",
+          "20261102_008_f0225.jpg",
+          "20261102_008_f0227.jpg",
+          "20261102_008_f0228.jpg",
+          "20261102_008_f0229.jpg",
+          "20261102_008_f0230.jpg",
+          "20261102_008_f0231.jpg",
+          "20261102_008_f0232.jpg",
+          "20261102_008_f0234.jpg",
+          "20261102_008_f0236.jpg",
+          "20261102_008_f0237.jpg",
+          "20261102_008_f0238.jpg",
+          "20261102_008_f0239.jpg",
+          "20261102_008_f0240.jpg",
+          "20261102_008_f0241.jpg",
+          "20261102_008_f0243.jpg",
+          "20261102_008_f0244.jpg",
+          "20261102_008_f0246.jpg",
+          "20261102_008_f0247.jpg",
+          "20261102_008_f0248.jpg",
+          "20261102_008_f0249.jpg",
+          "20261102_008_f0251.jpg",
+          "20261102_008_f0253.jpg",
+          "20261102_008_f0254.jpg",
+          "20261102_008_f0256.jpg",
+          "20261102_008_f0257.jpg",
+          "20261102_008_f0258.jpg",
+          "20261102_008_f0259.jpg",
+          "20261102_008_f0275.jpg",
+          "20261102_008_f0276.jpg",
+          "20261102_008_f0277.jpg",
+          "20261102_008_f0278.jpg"
+        ],
+        "representative_frame": "20261102_008_f0246.jpg",
+        "spread_m": 1.253,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7294037,
+          21.0436274
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-005",
+        "class_name": "pothole",
+        "confidence_mean": 0.7824,
+        "confidence_max": 0.9295,
+        "frame_count": 25,
+        "source_frames": [
+          "20261102_008_f0073.jpg",
+          "20261102_008_f0074.jpg",
+          "20261102_008_f0075.jpg",
+          "20261102_008_f0185.jpg",
+          "20261102_008_f0186.jpg",
+          "20261102_008_f0187.jpg",
+          "20261102_008_f0188.jpg",
+          "20261102_008_f0189.jpg",
+          "20261102_008_f0190.jpg",
+          "20261102_008_f0191.jpg",
+          "20261102_008_f0192.jpg",
+          "20261102_008_f0193.jpg",
+          "20261102_008_f0194.jpg",
+          "20261102_008_f0195.jpg",
+          "20261102_008_f0196.jpg",
+          "20261102_008_f0197.jpg",
+          "20261102_008_f0198.jpg",
+          "20261102_008_f0199.jpg",
+          "20261102_008_f0200.jpg",
+          "20261102_008_f0201.jpg",
+          "20261102_008_f0202.jpg",
+          "20261102_008_f0203.jpg",
+          "20261102_008_f0204.jpg",
+          "20261102_008_f0205.jpg",
+          "20261102_008_f0206.jpg"
+        ],
+        "representative_frame": "20261102_008_f0204.jpg",
+        "spread_m": 1.359,
+        "ambiguous": true,
+        "review_status": "flagged",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7293589,
+          21.0436677
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-006",
+        "class_name": "longitudinal_crack",
+        "confidence_mean": 0.8682,
+        "confidence_max": 0.9275,
+        "frame_count": 6,
+        "source_frames": [
+          "20261102_008_f0206.jpg",
+          "20261102_008_f0207.jpg",
+          "20261102_008_f0208.jpg",
+          "20261102_008_f0209.jpg",
+          "20261102_008_f0210.jpg",
+          "20261102_008_f0211.jpg"
+        ],
+        "representative_frame": "20261102_008_f0210.jpg",
+        "spread_m": 1.386,
+        "ambiguous": true,
+        "review_status": "flagged",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292569,
+          21.043787
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-007",
+        "class_name": "transverse_crack",
+        "confidence_mean": 0.7731,
+        "confidence_max": 0.9126,
+        "frame_count": 30,
+        "source_frames": [
+          "20261102_008_f0218.jpg",
+          "20261102_008_f0219.jpg",
+          "20261102_008_f0220.jpg",
+          "20261102_008_f0221.jpg",
+          "20261102_008_f0222.jpg",
+          "20261102_008_f0223.jpg",
+          "20261102_008_f0224.jpg",
+          "20261102_008_f0225.jpg",
+          "20261102_008_f0227.jpg",
+          "20261102_008_f0228.jpg",
+          "20261102_008_f0229.jpg",
+          "20261102_008_f0230.jpg",
+          "20261102_008_f0231.jpg",
+          "20261102_008_f0232.jpg",
+          "20261102_008_f0235.jpg",
+          "20261102_008_f0236.jpg",
+          "20261102_008_f0237.jpg",
+          "20261102_008_f0238.jpg",
+          "20261102_008_f0240.jpg",
+          "20261102_008_f0241.jpg",
+          "20261102_008_f0243.jpg",
+          "20261102_008_f0244.jpg",
+          "20261102_008_f0246.jpg",
+          "20261102_008_f0247.jpg",
+          "20261102_008_f0248.jpg",
+          "20261102_008_f0249.jpg",
+          "20261102_008_f0253.jpg",
+          "20261102_008_f0254.jpg",
+          "20261102_008_f0276.jpg",
+          "20261102_008_f0278.jpg"
+        ],
+        "representative_frame": "20261102_008_f0244.jpg",
+        "spread_m": 0.984,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7291207,
+          21.0436622
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-008",
+        "class_name": "longitudinal_crack",
+        "confidence_mean": 0.9029,
+        "confidence_max": 0.9101,
+        "frame_count": 2,
+        "source_frames": [
+          "20261102_008_f0116.jpg",
+          "20261102_008_f0117.jpg"
+        ],
+        "representative_frame": "20261102_008_f0116.jpg",
+        "spread_m": 0.724,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292445,
+          21.0437857
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-009",
+        "class_name": "transverse_crack",
+        "confidence_mean": 0.8064,
+        "confidence_max": 0.908,
+        "frame_count": 6,
+        "source_frames": [
+          "20261102_008_f0226.jpg",
+          "20261102_008_f0233.jpg",
+          "20261102_008_f0245.jpg",
+          "20261102_008_f0250.jpg",
+          "20261102_008_f0252.jpg",
+          "20261102_008_f0255.jpg"
+        ],
+        "representative_frame": "20261102_008_f0226.jpg",
+        "spread_m": 0.915,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292397,
+          21.0437795
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-010",
+        "class_name": "pothole",
+        "confidence_mean": 0.7827,
+        "confidence_max": 0.9076,
+        "frame_count": 37,
+        "source_frames": [
+          "20261102_008_f0011.jpg",
+          "20261102_008_f0217.jpg",
+          "20261102_008_f0218.jpg",
+          "20261102_008_f0219.jpg",
+          "20261102_008_f0220.jpg",
+          "20261102_008_f0221.jpg",
+          "20261102_008_f0222.jpg",
+          "20261102_008_f0223.jpg",
+          "20261102_008_f0225.jpg",
+          "20261102_008_f0226.jpg",
+          "20261102_008_f0227.jpg",
+          "20261102_008_f0228.jpg",
+          "20261102_008_f0229.jpg",
+          "20261102_008_f0230.jpg",
+          "20261102_008_f0231.jpg",
+          "20261102_008_f0232.jpg",
+          "20261102_008_f0233.jpg",
+          "20261102_008_f0235.jpg",
+          "20261102_008_f0236.jpg",
+          "20261102_008_f0237.jpg",
+          "20261102_008_f0243.jpg",
+          "20261102_008_f0244.jpg",
+          "20261102_008_f0245.jpg",
+          "20261102_008_f0246.jpg",
+          "20261102_008_f0247.jpg",
+          "20261102_008_f0249.jpg",
+          "20261102_008_f0250.jpg",
+          "20261102_008_f0252.jpg",
+          "20261102_008_f0253.jpg",
+          "20261102_008_f0254.jpg",
+          "20261102_008_f0255.jpg",
+          "20261102_008_f0276.jpg"
+        ],
+        "representative_frame": "20261102_008_f0230.jpg",
+        "spread_m": 1.441,
+        "ambiguous": true,
+        "review_status": "flagged",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7294086,
+          21.0439364
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-011",
+        "class_name": "longitudinal_crack",
+        "confidence_mean": 0.7922,
+        "confidence_max": 0.9046,
+        "frame_count": 4,
+        "source_frames": [
+          "20261102_008_f0044.jpg",
+          "20261102_008_f0045.jpg",
+          "20261102_008_f0046.jpg",
+          "20261102_008_f0162.jpg"
+        ],
+        "representative_frame": "20261102_008_f0045.jpg",
+        "spread_m": 0.585,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.729086,
+          21.0436574
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-012",
+        "class_name": "pothole",
+        "confidence_mean": 0.8158,
+        "confidence_max": 0.9013,
+        "frame_count": 5,
+        "source_frames": [
+          "20261102_008_f0098.jpg",
+          "20261102_008_f0099.jpg",
+          "20261102_008_f0100.jpg",
+          "20261102_008_f0114.jpg",
+          "20261102_008_f0115.jpg"
+        ],
+        "representative_frame": "20261102_008_f0114.jpg",
+        "spread_m": 1.029,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292415,
+          21.0437891
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-013",
+        "class_name": "pothole",
+        "confidence_mean": 0.7843,
+        "confidence_max": 0.8887,
+        "frame_count": 11,
+        "source_frames": [
+          "20261102_008_f0012.jpg",
+          "20261102_008_f0234.jpg",
+          "20261102_008_f0239.jpg",
+          "20261102_008_f0241.jpg",
+          "20261102_008_f0242.jpg",
+          "20261102_008_f0245.jpg",
+          "20261102_008_f0250.jpg",
+          "20261102_008_f0251.jpg",
+          "20261102_008_f0277.jpg",
+          "20261102_008_f0278.jpg"
+        ],
+        "representative_frame": "20261102_008_f0242.jpg",
+        "spread_m": 1.049,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7294488,
+          21.0436833
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-014",
+        "class_name": "longitudinal_crack",
+        "confidence_mean": 0.8246,
+        "confidence_max": 0.8739,
+        "frame_count": 2,
+        "source_frames": [
+          "20261102_008_f0069.jpg",
+          "20261102_008_f0070.jpg"
+        ],
+        "representative_frame": "20261102_008_f0070.jpg",
+        "spread_m": 0.307,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7293148,
+          21.0440107
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-015",
+        "class_name": "transverse_crack",
+        "confidence_mean": 0.8275,
+        "confidence_max": 0.8723,
+        "frame_count": 3,
+        "source_frames": [
+          "20261102_008_f0037.jpg",
+          "20261102_008_f0038.jpg",
+          "20261102_008_f0039.jpg"
+        ],
+        "representative_frame": "20261102_008_f0037.jpg",
+        "spread_m": 0.444,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292854,
+          21.0438556
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-016",
+        "class_name": "pothole",
+        "confidence_mean": 0.7786,
+        "confidence_max": 0.8651,
+        "frame_count": 2,
+        "source_frames": [
+          "20261102_008_f0145.jpg",
+          "20261102_008_f0146.jpg"
+        ],
+        "representative_frame": "20261102_008_f0145.jpg",
+        "spread_m": 0.493,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292532,
+          21.0437962
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-017",
+        "class_name": "transverse_crack",
+        "confidence_mean": 0.8026,
+        "confidence_max": 0.862,
+        "frame_count": 5,
+        "source_frames": [
+          "20261102_008_f0234.jpg",
+          "20261102_008_f0239.jpg",
+          "20261102_008_f0242.jpg",
+          "20261102_008_f0251.jpg",
+          "20261102_008_f0277.jpg"
+        ],
+        "representative_frame": "20261102_008_f0277.jpg",
+        "spread_m": 0.567,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292351,
+          21.0438967
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-018",
+        "class_name": "longitudinal_crack",
+        "confidence_mean": 0.7873,
+        "confidence_max": 0.8609,
+        "frame_count": 3,
+        "source_frames": [
+          "20261102_008_f0019.jpg",
+          "20261102_008_f0020.jpg",
+          "20261102_008_f0021.jpg"
+        ],
+        "representative_frame": "20261102_008_f0019.jpg",
+        "spread_m": 0.88,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292911,
+          21.0436601
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-019",
+        "class_name": "transverse_crack",
+        "confidence_mean": 0.846,
+        "confidence_max": 0.846,
+        "frame_count": 1,
+        "source_frames": [
+          "20261102_008_f0131.jpg"
+        ],
+        "representative_frame": "20261102_008_f0131.jpg",
+        "spread_m": 0.0,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292204,
+          21.0437857
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-020",
+        "class_name": "transverse_crack",
+        "confidence_mean": 0.7407,
+        "confidence_max": 0.8395,
+        "frame_count": 8,
+        "source_frames": [
+          "20261102_008_f0226.jpg",
+          "20261102_008_f0228.jpg",
+          "20261102_008_f0252.jpg",
+          "20261102_008_f0254.jpg",
+          "20261102_008_f0263.jpg",
+          "20261102_008_f0265.jpg",
+          "20261102_008_f0267.jpg",
+          "20261102_008_f0276.jpg"
+        ],
+        "representative_frame": "20261102_008_f0226.jpg",
+        "spread_m": 0.896,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292327,
+          21.0438094
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-021",
+        "class_name": "transverse_crack",
+        "confidence_mean": 0.8227,
+        "confidence_max": 0.8227,
+        "frame_count": 1,
+        "source_frames": [
+          "20261102_008_f0002.jpg"
+        ],
+        "representative_frame": "20261102_008_f0002.jpg",
+        "spread_m": 0.0,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.729449,
+          21.0436718
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-022",
+        "class_name": "longitudinal_crack",
+        "confidence_mean": 0.8226,
+        "confidence_max": 0.8226,
+        "frame_count": 1,
+        "source_frames": [
+          "20261102_008_f0068.jpg"
+        ],
+        "representative_frame": "20261102_008_f0068.jpg",
+        "spread_m": 0.0,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292294,
+          21.0437963
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-023",
+        "class_name": "longitudinal_crack",
+        "confidence_mean": 0.8085,
+        "confidence_max": 0.8085,
+        "frame_count": 1,
+        "source_frames": [
+          "20261102_008_f0226.jpg"
+        ],
+        "representative_frame": "20261102_008_f0226.jpg",
+        "spread_m": 0.0,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292938,
+          21.04359
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-024",
+        "class_name": "transverse_crack",
+        "confidence_mean": 0.6863,
+        "confidence_max": 0.7889,
+        "frame_count": 3,
+        "source_frames": [
+          "20261102_008_f0081.jpg",
+          "20261102_008_f0082.jpg",
+          "20261102_008_f0083.jpg"
+        ],
+        "representative_frame": "20261102_008_f0083.jpg",
+        "spread_m": 0.624,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.729456,
+          21.0439022
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-025",
+        "class_name": "pothole",
+        "confidence_mean": 0.7378,
+        "confidence_max": 0.7856,
+        "frame_count": 4,
+        "source_frames": [
+          "20261102_008_f0050.jpg",
+          "20261102_008_f0051.jpg",
+          "20261102_008_f0052.jpg",
+          "20261102_008_f0053.jpg"
+        ],
+        "representative_frame": "20261102_008_f0050.jpg",
+        "spread_m": 0.79,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7292138,
+          21.0437964
+        ]
+      },
+      "properties": {
+        "record_id": "DEF-026",
+        "class_name": "transverse_crack",
+        "confidence_mean": 0.7092,
+        "confidence_max": 0.7217,
+        "frame_count": 3,
+        "source_frames": [
+          "20261102_008_f0250.jpg",
+          "20261102_008_f0266.jpg",
+          "20261102_008_f0272.jpg"
+        ],
+        "representative_frame": "20261102_008_f0266.jpg",
+        "spread_m": 0.424,
+        "ambiguous": false,
+        "review_status": "pending",
+        "route_id": "flight-008-segA"
+      }
+    }
+  ]
+}
